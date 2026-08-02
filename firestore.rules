@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projects/{projectId} {
+      allow read: if request.auth != null && resource.data.ownerId == request.auth.uid;
+
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.renderUrl == null
+        && request.resource.data.renderPath == null
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.style is string
+        && request.resource.data.floorPlanUrl is string
+        && request.resource.data.floorPlanPath is string;
+
+      // All post-creation mutations (status transitions, render fields) are
+      // written by the Cloud Function via the Admin SDK, which bypasses
+      // these rules entirely. No client write path after create.
+      allow update, delete: if false;
+    }
+  }
+}

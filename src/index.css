@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-secondary: #404040;
+  --color-accent: #a16207;
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-muted: #f5f5f4;
+  --color-muted-foreground: #64748b;
+  --color-border: #e5e5e5;
+  --color-destructive: #dc2626;
+  --color-ring: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #fafafa;
+    --color-muted: #171717;
+    --color-muted-foreground: #94a3b8;
+    --color-border: #27272a;
+    --color-primary: #fafafa;
+    --color-on-primary: #0a0a0a;
+    --color-ring: #fafafa;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
