@@ -67,8 +67,13 @@ firebase.json         Hosting/Functions/Firestore/Storage config + emulator port
 npm run dev
 
 # Terminal 2 — backend emulators (Auth, Firestore, Storage, Functions)
-firebase emulators:start
+# Use the demo- project (no billing, no real GCP project needed) rather
+# than the real project ID, so local testing never touches production data.
+firebase emulators:start --project demo-rendera
 ```
+
+For the frontend to talk to emulators instead of the real project, set
+`VITE_USE_EMULATORS=true` in `.env.local` (see `.env.example`).
 
 The Firebase emulator UI runs at `http://localhost:4000`.
 
@@ -87,7 +92,11 @@ builds and deploys automatically. It needs these GitHub Actions secrets:
 |---|---|
 | `VITE_FIREBASE_*` (6 values) | Firebase Console → Project Settings → General |
 | `FIREBASE_PROJECT_ID` | Firebase project ID |
-| `FIREBASE_TOKEN` | `firebase login:ci` |
+| `FIREBASE_TOKEN` | `firebase login:ci` (run in your own terminal) |
+
+Note: `firebase login:ci` is soft-deprecated in favor of a service-account
+key, but this project's GCP org has key creation disabled by policy
+("Secure by Default"), so the CI token is the practical option here.
 
 The `GEMINI_API_KEY` secret lives in Firebase Secret Manager (set via
 `firebase functions:secrets:set`), not in GitHub — it's only needed at

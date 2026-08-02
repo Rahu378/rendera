@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const MODEL = "gemini-2.5-flash-image";
+// Swap to "gemini-3-pro-image" for higher fidelity at higher cost/latency.
+const MODEL = "gemini-3.1-flash-image";
 
 function buildPrompt(style: string): string {
   return [
